@@ -266,6 +266,7 @@ export default {
   cliArgsJsonArrayExampleIMyinventoryshPrivatekeythe2:
     'CLI Args (JSON array). Example: [ "-i", "@myinventory.sh", "--private-key=/there/id_rsa", "-vvvv" ]',
   allowCliArgsInTask: 'CLI args',
+  allowCliArgsInTaskTooltip: 'Whoever can run this template may, when starting a task: add their own arguments to the command line, run another file of the repository instead of the template\'s playbook, and set variables that the survey does not declare. Check it only if you trust everyone who can run this template.',
   docs: 'docs',
   editViews: 'Edit Views',
   newTemplate: 'New template',
