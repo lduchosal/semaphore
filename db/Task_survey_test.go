@@ -45,7 +45,7 @@ func TestValidateTaskSurveyValues(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			err := ValidateTaskSurveyValues(vars, tt.env, tt.secret)
+			err := ValidateTaskSurveyValues(vars, tt.env, tt.secret, false)
 			if tt.wantErr {
 				assert.Error(t, err)
 			} else {
