@@ -9,16 +9,17 @@ import (
 
 // ValidateTaskSurveyValues checks the survey answers a user submitted with a
 // new task against the template's survey. A key that is not declared in the
-// survey is rejected: every key becomes an extra var / -var / CLI argument of
-// the task and overrides the template's variable group, so an undeclared key
-// would let a user who may only run tasks set arbitrary variables (for
-// Ansible, connection variables such as ansible_ssh_common_args). An absent,
-// null or empty answer is accepted.
+// survey is rejected, unless allowUndeclared is set: every key becomes an extra
+// var / -var / CLI argument of the task and overrides the template's variable
+// group, so an undeclared key would let a user who may only run tasks set
+// arbitrary variables (for Ansible, connection variables such as
+// ansible_ssh_common_args). A declared key is always checked. An absent, null
+// or empty answer is accepted.
 //
 // Both maps are checked because Secret is merged over Environment when the
 // task runs (see LocalExecutor.getEnvironmentExtraVars): checking only
 // Environment would let an answer bypass validation through Secret.
-func ValidateTaskSurveyValues(vars []SurveyVar, environment string, secret string) error {
+func ValidateTaskSurveyValues(vars []SurveyVar, environment string, secret string, allowUndeclared bool) error {
 	env, err := parseSurveyAnswers(environment, "environment")
 	if err != nil {
 		return err
@@ -29,15 +30,17 @@ func ValidateTaskSurveyValues(vars []SurveyVar, environment string, secret strin
 		return err
 	}
 
-	declared := make(map[string]struct{}, len(vars))
-	for _, v := range vars {
-		declared[v.Name] = struct{}{}
-	}
-	for _, answers := range []map[string]any{env, sec} {
-		for name := range answers {
-			if _, ok := declared[name]; !ok {
-				return common_errors.NewValidationError(
-					"variable \"" + name + "\" is not declared in the template survey")
+	if !allowUndeclared {
+		declared := make(map[string]struct{}, len(vars))
+		for _, v := range vars {
+			declared[v.Name] = struct{}{}
+		}
+		for _, answers := range []map[string]any{env, sec} {
+			for name := range answers {
+				if _, ok := declared[name]; !ok {
+					return common_errors.NewValidationError(
+						"variable \"" + name + "\" is not declared in the template survey")
+				}
 			}
 		}
 	}
