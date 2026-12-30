@@ -106,6 +106,13 @@ only when the task touches that topic. Keep this file under 150 lines.
   `pro_impl/services/tasks/containerexec` (Docker and K8s). On `develop` the server stores no runner
   version (`db/Runner.go`), so an old runner silently ignores new `JobData.Template` fields.
 
+- Survey-answer validation of `POST /tasks` (`ValidateTaskSurveyValues`, aa4662454 + c800f6e98) is
+  only on `2-20-stable`, not on `develop` (seen 2026-12-30): a 2.21 build without them lets a
+  `task_runner` pass any extra var. The SVN custom builds (`2.21.0-custom`) carry them cherry-picked.
+- Unofficial SVN releases on `lduchosal/semaphore` are a plain `go build ./cli` (FreeBSD amd64,
+  `netgo`, ldflags `util.Ver/Commit/Date`) after the web build, on a clean tree. On `develop` the web
+  lock is out of sync (`npm ci` fails): `npm install`, build, then `git checkout web/package-lock.json`.
+
 ## Topic files
 
 | When you need it | Read |
