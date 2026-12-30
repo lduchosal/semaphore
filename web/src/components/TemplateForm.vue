@@ -487,11 +487,24 @@
 
         <h2 class="mb-4">{{ $t('task_prompts') }}</h2>
         <div class="d-flex" style="column-gap: 20px; flex-wrap: wrap">
-          <v-checkbox
-            class="mt-0"
-            :label="$t('allowCliArgsInTask')"
-            v-model="item.allow_override_args_in_task"
-          />
+          <v-tooltip
+            bottom
+            color="black"
+            content-class="opacity1"
+            max-width="400"
+            transition="fade-transition"
+          >
+            <template v-slot:activator="{ on }">
+              <div v-on="on">
+                <v-checkbox
+                  class="mt-0"
+                  :label="$t('allowCliArgsInTask')"
+                  v-model="item.allow_override_args_in_task"
+                />
+              </div>
+            </template>
+            {{ $t('allowCliArgsInTaskTooltip') }}
+          </v-tooltip>
 
           <v-tooltip
             bottom

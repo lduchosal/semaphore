@@ -209,6 +209,7 @@ export default {
   suppressErrorAlerts: 'Supprimer les alertes d\'erreur',
   cliArgsJsonArrayExampleIMyinventoryshPrivatekeythe2: 'Arguments CLI (tableau JSON). Exemple : [ "-i", "@myinventory.sh", "--private-key=/there/id_rsa", "-vvvv" ]',
   allowCliArgsInTask: 'Arguments CLI',
+  allowCliArgsInTaskTooltip: 'Quiconque peut lancer ce modèle pourra, au lancement d\'une tâche : ajouter ses propres arguments à la ligne de commande, exécuter un autre fichier du dépôt à la place du playbook du modèle, et définir des variables que le formulaire d\'enquête ne déclare pas. À ne cocher que si vous faites confiance à tous ceux qui peuvent lancer ce modèle.',
   docs: 'docs',
   editViews: 'Modifier les vues',
   newTemplate: 'Nouveau modèle',
