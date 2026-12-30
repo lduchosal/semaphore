@@ -94,7 +94,7 @@ func (c *TaskController) AddTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err = db.ValidateTaskSurveyValues(tpl.SurveyVars, taskObj.Environment, taskObj.Secret); err != nil {
+	if err = tpl.ValidateClientTask(taskObj); err != nil {
 		helpers.WriteError(w, err)
 		return
 	}
